@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>20/10 - Dành cho em</title>
+   <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --red:#e63946;
+      --bg1: #fff0f0;
+      --card:#ffffffee;
+      --text:#3b2021;
+      --muted:#6b4142;
+      --glass: rgba(255,255,255,0.8);
+    }
+    *{box-sizing:border-box}
+    body,html{height:100%;margin:0;font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;background: linear-gradient(180deg,var(--bg1) 0%, #ffecec 50%, #fff 100%);color:var(--text);overflow:hidden}
+    /* App shell */
+    #app{display:flex;height:100vh;width:100vw;align-items:center;justify-content:center;padding:18px}
+    .frame{
+      width:100%;max-width:1100px;height:92vh;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,0.12);position:relative;overflow:hidden;border:1px solid rgba(230,57,70,0.06);
+      display:grid;grid-template-columns:260px 1fr;
+    }
+
+    /* Sidebar (menu) */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(230,57,70,0.03), rgba(230,57,70,0.02));
+      padding:26px;display:flex;flex-direction:column;gap:18px;border-right:1px solid rgba(230,57,70,0.03);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--red),#b02a2f);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;box-shadow:0 8px 20px rgba(176,42,47,0.12)
+    }
+    .brand h2{margin:0;font-size:1.05rem;color:var(--red)}
+    nav{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .nav-btn{
+      background:transparent;border:none;text-align:left;padding:10px 12px;border-radius:10px;font-weight:700;color:var(--red);cursor:pointer;
+      display:flex;align-items:center;gap:10px;font-size:0.95rem;
+    }
+    .nav-btn.active{background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .small{font-size:0.85rem;color:var(--muted);margin-top:auto}
+
+    /* Content area with pages */
+    .content{padding:26px;position:relative;overflow:auto}
+    .page{
+      position:absolute;inset:0;padding:30px;border-radius:12px;opacity:0;transform:translateY(10px);pointer-events:none;
+      transition:all 400ms cubic-bezier(.2,.9,.2,1);
+    }
+    .page.active{opacity:1;transform:translateY(0);pointer-events:auto}
+    .page h1{margin:0;font-size:1.6rem;color:var(--red)}
+    .page p.lead{margin-top:12px;color:#5b3a3b;font-size:1.05rem}
+
+    .grid-two{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{
+      background:var(--glass);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06);border:1px solid rgba(230,57,70,0.03)
+    }
+    .gallery{display:flex;flex-wrap:wrap;gap:10px}
+    .gallery img{width:calc(50% - 5px);height:140px;object-fit:cover;border-radius:8px}
+
+    footer.note{margin-top:16px;color:var(--muted);font-size:0.95rem}
+
+    /* Music control floating */
+    .music-control{
+      position:fixed;right:22px;bottom:22px;background:var(--card);border-radius:999px;padding:8px 12px;display:flex;gap:8px;align-items:center;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,0.12)
+    }
+    .music-control button{border:none;background:var(--red);color:white;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer}
+    .music-control .mini{background:transparent;color:var(--muted);font-weight:700;padding:6px 8px;border-radius:8px}
+
+    /* petals */
+    .petal{position:fixed;top:-10%;left:0;right:0;pointer-events:none;z-index:5}
+    .petal i{position:absolute;font-style:normal;opacity:0.95;animation:fall linear infinite;will-change:transform,top,opacity}
+    @keyframes fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(120vh) rotate(360deg);opacity:0.85}}
+
+    /* responsive */
+    @media (max-width:900px){
+      .frame{grid-template-columns:1fr}
+      .sidebar{flex-direction:row;overflow:auto;gap:12px;padding:12px;height:86px;align-items:center}
+      .content{padding:12px}
+      .grid-two{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="frame" role="application" aria-label="Trang 20/10">
+      <!-- SIDEBAR / MENU -->
+      <aside class="sidebar" aria-label="Menu">
+        <div class="brand">
+          <div class="logo">20</div>
+          <div>
+            <h2>Ngày 20/10</h2>
+            <div style="font-size:0.9rem;color:var(--muted)">Dành tặng em người anh yêu</div>
+          </div>
+        </div>
+
+        <nav id="menu">
+          <button class="nav-btn active" data-page="home">🏠 Trang chủ</button>
+          <button class="nav-btn" data-page="wish">💌 Lời chúc 20/10</button>
+          <button class="nav-btn" data-page="mem">📸 Kỷ niệm của chúng ta</button>
+          <button class="nav-btn" data-page="thanks"> 🌸 Cảm ơn em</button>
+          <button class="nav-btn" data-page="end">🌹 Kết thúc</button>
+        </nav>
+
+        <div class="small"></div>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <!-- Page: Home -->
+        <section id="home" class="page active" aria-labelledby="homeTitle">
+          <h1 id="homeTitle">Chúc mừng Ngày Phụ Nữ Việt Nam 20/10</h1>
+          <p class="lead">Em yêu à, hôm nay là ngày đặc biệt để anh nói lời cảm ơn và yêu thương em nhiều hơn nữa. Anh làm trang này nhỏ nhỏ nhưng chứa đầy những điều anh muốn gửi đến em 💖</p>
+
+          <div class="grid-two">
+            <div class="card">
+              <h3>Điều anh muốn nói</h3>
+              <p>Em là người khiến ngày bình thường của anh trở nên có ý nghĩa. Những nụ cười, sự quan tâm .</p>
+              <p style="margin-top:10px;font-weight:700;color:var(--red)">Anh thương em hôm nay và mãi mãi.</p>
+            </div>
+
+            <div class="card">
+              <h3>Những điều nhỏ nhặt</h3>
+              <p>Đôi khi anh không nói được hết anh chỉ biết cảm ơn em >
+              <div class="note" style="margin-top:10px;color:var(--muted)">Nhấn biểu tượng âm nhạc góc phải nếu nhạc không tự phát.</div>
+            </div>
+          </div>
+
+          <footer class="note"></footer>
+        </section>
+
+        <!-- Page: Wish -->
+        <section id="wish" class="page" aria-labelledby="wishTitle">
+          <h1 id="wishTitle">Lời chúc 20/10</h1>
+          <p class="lead">Ngọt ngào-ấm áp-chân thành. Anh viết những lời này cho em, để em biết em quan trọng thế nào với anh.</p>
+
+          <div style="margin-top:18px" class="card">
+            <h3>Chúc em</h3>
+            <p>Em à, chúc em một ngày 20/10 tràn ngập nụ cười. Chúc em luôn xinh tươi, luôn an yên và theo đuổi những điều em yêu. Anh sẽ luôn là người lắng nghe, chia sẻ và đồng hành cùng em.</p>
+
+            <h4 style="margin-top:12px;color:var(--red)">Lời yêu ngắn</h4>
+            <p>• Mãi yêu em. • Cám ơn em vì đã là em.  • Cùng nhau nhé, ngày hôm nay và mọi ngày sau.</p>
+
+            <div style="margin-top:12px;font-style:italic;color:var(--muted)">Một chút ngọt ngào, một chút trưởng thành vì tình yêu cũng cần cả hai.</div>
+          </div>
+        </section>
+
+        <!-- Page: Memories -->
+        <section id="mem" class="page" aria-labelledby="memTitle">
+          <h1 id="memTitle">Kỷ niệm của chúng ta</h1>
+          <p class="lead">Những khoảnh khắc nhỏ tạo nên cả một câu chuyện lớn anh gom vài tấm ảnh và ký ức để nhắc rằng: ta đã đi cùng nhau nhiều quá rồi.</p>
+
+          <div style="margin-top:18px" class="card">
+            <div class="gallery">
+              <img src="https://i.postimg.cc/vZ49wbwG/z7132475562627-43a7c62ed04eac295499c9f5c86c0a73.jpg" alt="Ảnh 1" width="900">
+              <img src="https://i.postimg.cc/WzpFWPwY/z7132475555276-c3ef90f06d5bd67846563d24a5b2d913.jpg" alt="Ảnh 2" width="900">
+              <img src="https://i.postimg.cc/L4vZqnHR/z7132475565847-f3f32685d7b442f6c4981e485a081550.jpg" alt="Ảnh 3" width="900">
+              <img src="https://i.postimg.cc/pdN9NjB0/20250412-160254995-i-OS.jpg" alt="Ảnh 4" width="900">
+            </div>
+
+            <h4 style="margin-top:12px;color:var(--red)">Một vài ký ức đáng nhớ</h4>
+            <p>• Anh vẫn nhớ những ngày chúng ta đi chơi với nhau. <br>• Chúng ta đi nhau ra chỗ điểm xe Bus những kỉ niệm ấy anh không bao giờ quên được . <br>• Những tin nhắn những đông viên vào được qua tâm từ em .</p>
+          </div>
+        </section>
+
+        <!-- Page: Thanks -->
+        <section id="thanks" class="page" aria-labelledby="thanksTitle">
+          <h1 id="thanksTitle">Cảm ơn em</h1>
+          <p class="lead">Anh muốn nghiêm túc nói lời cảm ơn không phải chỉ bằng lời, mà bằng cả hành động để xứng đáng với em.</p>
+
+          <div style="margin-top:18px" class="card">
+            <h3>Những lời chân thành</h3>
+            <p>Em ơi, cảm ơn em đã tin tưởng anh, đã đặt niềm tin vào những ngày chúng ta còn chưa chắc chắn. Cảm ơn em vì kiên nhẫn, vì cho anh cơ hội để trưởng thành hơn.</p>
+            <p style="margin-top:10px">Anh biết đôi khi anh vụng về, nhưng tình cảm anh dành cho em là thật. Anh sẽ cố gắng mỗi ngày để làm em an tâm và hạnh phúc.</p>
+          </div>
+        </section>
+
+        <!-- Page: End -->
+        <section id="end" class="page" aria-labelledby="endTitle">
+          <h1 id="endTitle">Kết thúc Nhưng không phải là goodbye</h1>
+          <p class="lead">Kết lại một ngày đặc biệt bằng một lời nguyện: Anh sẽ luôn nắm tay em trên những chặng đường phía trước.</p>
+
+          <div style="margin-top:18px" class="card">
+            <p style="font-size:1.05rem">Em là người anh muốn bên cạnh vào mỗi mùa 20/10 và mỗi ngày bình thường nữa. Cám ơn em đã đến bên anh.</p>
+            <p style="margin-top:12px;text-align:center;font-weight:800;color:#b02a2f;font-size:1.1rem">Anh yêu em mãi mãi.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- petals -->
+  <div class="petal" id="petals"></div>
+
+  <!-- Music control -->
+  <div class="music-control" id="musicControl" aria-hidden="false">
+    <div class="label" style="font-weight:700;color:var(--muted);margin-right:6px">Nhạc nền</div>
+    <button id="playPause">⏯️</button>
+    <button id="muteBtn" class="mini">🔊</button>
+  </div>
+
+  <!-- Hidden YouTube iframe: we use YouTube IFrame API to control autoplay/volume/loop -->
+  <div id="yt-root" style="display:none"></div>
+
+  <script>
+    /* -----------------------
+       Petals generator
+       ----------------------- */
+    (function(){
+      const petalShapes = ['🌸','🌺','🌷','💮','❀'];
+      const container = document.getElementById('petals');
+      function rand(min,max){return Math.random()*(max-min)+min}
+      for(let i=0;i<20;i++){
+        const el = document.createElement('i');
+        el.textContent = petalShapes[Math.floor(Math.random()*petalShapes.length)];
+        const left = rand(0,100);
+        const size = rand(18,48);
+        el.style.left = left + 'vw';
+        el.style.fontSize = size + 'px';
+        el.style.top = (-rand(2,12)) + 'vh';
+        el.style.animationDuration = rand(8,20) + 's';
+        el.style.opacity = rand(0.7,1);
+        el.style.transform = `rotate(${rand(0,360)}deg)`;
+        container.appendChild(el);
+      }
+    })();
+
+    /* -----------------------
+       Page navigation (single-page "pages")
+       ----------------------- */
+    (function(){
+      const menu = document.getElementById('menu');
+      const buttons = menu.querySelectorAll('.nav-btn');
+      const pages = document.querySelectorAll('.page');
+
+      function setActive(pageId){
+        pages.forEach(p=> p.id === pageId ? p.classList.add('active') : p.classList.remove('active'));
+        buttons.forEach(b=> b.dataset.page === pageId ? b.classList.add('active') : b.classList.remove('active'));
+        // optional: focus top for ARIA/UX
+        document.getElementById(pageId).scrollTop = 0;
+      }
+
+      buttons.forEach(b=>{
+        b.addEventListener('click', ()=> setActive(b.dataset.page));
+      });
+
+      // keyboard left/right to navigate
+      window.addEventListener('keydown', (e)=>{
+        if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+          const arr = Array.from(buttons);
+          const idx = arr.findIndex(x=> x.classList.contains('active'));
+          let next = idx;
+          if(e.key === 'ArrowLeft') next = Math.max(0, idx-1);
+          if(e.key === 'ArrowRight') next = Math.min(arr.length-1, idx+1);
+          arr[next].click();
+        }
+      });
+    })();
+
+    /* -----------------------
+       YouTube IFrame API: autoplay + loop control
+       ----------------------- */
+    // 1) add script
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    // 2) create player when API ready
+    var ytPlayer;
+    var isPlaying = false;
+    var isMuted = false;
+    const YT_VIDEO_ID = 'FTYKmwltAQ8'; // from user's link
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-root', {
+        height: '0',
+        width: '0',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          showinfo: 0,
+          modestbranding: 1,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          rel: 0,
+          mute: 0
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady(event){
+      // try to play right away
+      attemptPlay();
+    }
+
+    function onPlayerStateChange(event){
+      if(event.data === YT.PlayerState.PLAYING){
+        isPlaying = true;
+        document.getElementById('playPause').textContent = '⏸️';
+      } else {
+        isPlaying = false;
+        document.getElementById('playPause').textContent = '▶️';
+      }
+    }
+
+    async function attemptPlay(){
+      // try play; browsers may block autoplay with sound
+      try {
+        ytPlayer.playVideo();
+        // if not blocked, mark playing after slight delay
+        setTimeout(()=> {
+          const state = ytPlayer && ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+          if(state === YT.PlayerState.PLAYING) {
+            isPlaying = true;
+            document.getElementById('playPause').textContent = '⏸️';
+          } else {
+            // If not playing, try mute then play (muted autoplay is allowed in many browsers)
+            ytPlayer.mute(); isMuted = true; document.getElementById('muteBtn').textContent = '🔈';
+            ytPlayer.playVideo();
+            setTimeout(()=> {
+              const s = ytPlayer.getPlayerState();
+              if(s === YT.PlayerState.PLAYING) {
+                isPlaying = true; document.getElementById('playPause').textContent='⏸️';
+              } else {
+                // still blocked: show play button (user can press)
+                isPlaying = false; document.getElementById('playPause').textContent = '▶️';
+              }
+            }, 800);
+          }
+        }, 500);
+      } catch (err) {
+        // autoplay blocked — leave controls for user
+        isPlaying = false;
+        document.getElementById('playPause').textContent = '▶️';
+      }
+    }
+
+    // Button controls
+    document.getElementById('playPause').addEventListener('click', ()=>{
+      if(!ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      if(state === YT.PlayerState.PLAYING){
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+
+    document.getElementById('muteBtn').addEventListener('click', ()=>{
+      if(!ytPlayer) return;
+      if(isMuted){
+        ytPlayer.unMute(); isMuted = false; document.getElementById('muteBtn').textContent='🔊';
+      } else {
+        ytPlayer.mute(); isMuted = true; document.getElementById('muteBtn').textContent='🔈';
+      }
+    });
+
+    /* Accessibility: if user interacts (click anywhere), try unmute if it's muted and playing */
+    window.addEventListener('click', ()=> {
+      if(ytPlayer && isPlaying && isMuted){
+        // do nothing automatically — keep user control
+      }
+    });
+
+    // Note: many browsers block autoplay with sound. We attempt autoplay and fallback to muted autoplay.
+    // If still blocked, user taps Play to start music.
+
+  </script>
+
+</body>
+</html>
